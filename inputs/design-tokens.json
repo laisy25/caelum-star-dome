@@ -1,0 +1,62 @@
+{
+  "name": "CAELUM / 星穹",
+  "palette": {
+    "ink": "#03060d",
+    "ink2": "#060b16",
+    "frost": "#eef4ff",
+    "frostDim": "rgba(238, 244, 255, 0.62)",
+    "brass": "#d3a56c",
+    "brassBright": "#f0cf9e",
+    "mint": "#8fe8d5",
+    "ember": "#ffb066",
+    "skyZenith": "#02050c",
+    "skyHorizon": "#0a1526",
+    "milkyWayCool": "#2a3f68",
+    "milkyWayWarm": "#8a6a55"
+  },
+  "type": {
+    "display": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Songti SC\", \"STSong\", \"SimSun\", serif",
+    "sans": "\"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "mono": "\"SFMono-Regular\", \"Cascadia Mono\", \"Consolas\", \"Liberation Mono\", monospace"
+  },
+  "layout": {
+    "referenceViewport": [1600, 900],
+    "mobileViewport": [390, 844],
+    "mobileBreakpointPx": 760,
+    "consoleWidthPx": 304,
+    "consoleMobileInsetPx": 10,
+    "consoleMobileMaxHeightVh": 48,
+    "consoleSmallMobileMaxHeightVh": 52
+  },
+  "motion": {
+    "dragYawPerPxRad": 0.0034,
+    "dragPitchPerPxRad": 0.0030,
+    "wheelFovPerUnitRad": 0.00062,
+    "autoTourRadPerSecond": 0.011,
+    "smoothingPerSecond": 9,
+    "fovMinDeg": 48,
+    "fovMaxDeg": 88,
+    "pitchMinDeg": -18.33,
+    "pitchMaxDeg": 69.9
+  },
+  "scene": {
+    "fieldStars": 14000,
+    "constellationStars": 43,
+    "totalStars": 14043,
+    "constellationCount": 6,
+    "referenceHour": 22,
+    "defaultHour": 22,
+    "date": "July 15",
+    "latitudeDeg": 40,
+    "referenceLstHours": 17.65,
+    "defaultSelection": null,
+    "meteorCount": 11,
+    "meteorDurationSeconds": 4.5,
+    "autoMeteorMinSeconds": 26,
+    "autoMeteorMaxSeconds": 38,
+    "defaultCameraAngleDeg": 210,
+    "defaultYawDeg": 180,
+    "defaultPitchDeg": 20,
+    "defaultFovDeg": 68
+  }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="CAELUM / 星穹 — 一座可由观众环视、调时、点亮星座并触发流星雨的 WebGL2 星空穹顶。">
+  <title>CAELUM / 星穹 · 星空穹顶</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="scene" role="img" aria-label="CAELUM 星穹：天文馆穹顶内的星空、银河与投射器。拖动环视，滚轮缩放。"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="labels" class="labels" aria-label="星座标签"></div>
+
+  <header class="title-block">
+    <p class="eyebrow">DOME THEATRE <span>·</span> 40°N</p>
+    <h1>CAELUM</h1>
+    <p class="zh-title">星穹</p>
+    <p class="tagline">一座会呼吸的星空穹顶<br><span>An interactive night-sky dome</span></p>
+  </header>
+
+  <aside class="panel" aria-label="观测台控制">
+    <div class="panel-head">
+      <span class="kicker">OBSERVATORY</span>
+      <span class="live"><i aria-hidden="true"></i>LIVE</span>
+    </div>
+    <h2>观测台</h2>
+
+    <section class="time-block" aria-label="时间">
+      <div class="time-row">
+        <span class="field-label">当地时间</span>
+        <time id="time-readout" datetime="22:00">22:00</time>
+      </div>
+      <input id="hour" type="range" min="19" max="29" step="0.05" value="22"
+             aria-label="当地时间（19:00 到次日 05:00）" aria-valuetext="22:00">
+      <div class="range-ticks" aria-hidden="true"><span>19:00</span><span>22:00</span><span>01:00</span><span>05:00</span></div>
+      <p class="meta" id="time-meta">7月15日 · LST 17:39 · 40°N</p>
+    </section>
+
+    <section class="panel-section" aria-label="图层">
+      <div class="section-title">图层 <span>LAYERS</span></div>
+      <label class="switch">
+        <input id="toggle-constellations" type="checkbox" checked>
+        <span class="switch-text">星座连线</span>
+        <span class="switch-track" aria-hidden="true"><i></i></span>
+      </label>
+      <label class="switch">
+        <input id="toggle-frame" type="checkbox" checked>
+        <span class="switch-text">穹顶骨架</span>
+        <span class="switch-track" aria-hidden="true"><i></i></span>
+      </label>
+      <label class="switch">
+        <input id="toggle-auto" type="checkbox" checked>
+        <span class="switch-text">自动巡游</span>
+        <span class="switch-track" aria-hidden="true"><i></i></span>
+      </label>
+    </section>
+
+    <section class="panel-section" aria-label="导览">
+      <div class="section-title">导览 <span>FOCUS</span></div>
+      <div class="preset-grid">
+        <button type="button" class="preset" data-preset="milky">银河之心</button>
+        <button type="button" class="preset" data-preset="triangle">夏季大三角</button>
+        <button type="button" class="preset" data-preset="dipper">北斗</button>
+        <button type="button" class="preset" data-preset="horizon">地平线</button>
+      </div>
+      <button type="button" id="meteor" class="meteor-btn">
+        <span class="meteor-glyph" aria-hidden="true">✦</span>
+        <span id="meteor-label">触发流星雨</span>
+      </button>
+    </section>
+
+    <section class="panel-section constellation-section" aria-label="星座">
+      <div class="section-title">星座 <span>CONSTELLATIONS</span></div>
+      <div id="chips" class="chips" role="group" aria-label="选择星座"></div>
+      <article id="dossier" class="dossier" hidden aria-live="polite">
+        <button type="button" id="dossier-close" class="dossier-close" aria-label="关闭星座档案">×</button>
+        <p class="dossier-kicker">星座档案 <span>DOSSIER</span></p>
+        <h3 id="dossier-zh"></h3>
+        <p id="dossier-en" class="dossier-en"></p>
+        <p id="dossier-story" class="dossier-story"></p>
+        <dl class="dossier-facts">
+          <div><dt>最亮星</dt><dd id="dossier-brightest"></dd></div>
+          <div><dt>此刻</dt><dd id="dossier-visibility"></dd></div>
+        </dl>
+      </article>
+      <p id="dossier-hint" class="dossier-hint">点击星图上的星座名称，或选择一处星座。</p>
+    </section>
+  </aside>
+
+  <footer class="status">
+    <span id="status-stars">STARS —</span>
+    <span class="sep" aria-hidden="true">/</span>
+    <span id="status-visible">VISIBLE —</span>
+    <span class="sep" aria-hidden="true">/</span>
+    <span id="status-fov">FOV 68°</span>
+  </footer>
+  <p class="hint" aria-hidden="true">拖动环视 · 滚轮缩放 · 点击星座</p>
+
+  <div id="fallback" class="fallback" hidden role="alert">
+    <div>
+      <p class="fallback-kicker">CAELUM</p>
+      <h2>这台设备暂时点不亮穹顶</h2>
+      <p id="fallback-message">需要支持 WebGL2 的现代浏览器。请更新浏览器或启用硬件加速后重试。</p>
+    </div>
+  </div>
+
+  <script src="./src/math.js"></script>
+  <script src="./src/data.js"></script>
+  <script src="./src/shaders.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

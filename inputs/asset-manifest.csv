@@ -1,0 +1,12 @@
+path,kind,origin,ai_involved,license,notes,bytes,sha256
+"inputs/README.md","documentation","authored for this item","yes","CC0 1.0","Readme for the input pack","3072","8f40043962d827b03ad4175c70734256dde7de367dff76dae9fb343345b6e027"
+"inputs/constellations.json","data","authored/compiled for this item; approximate teaching positions","yes","CC0 1.0","6 constellations, 43 stars, 6 line figures, 6 original short stories","11737","4e587138ae92b924184453e8324d9c8c85f220730993c7c70289dd680d8ef141"
+"inputs/design-tokens.json","design tokens","authored for this item","yes","CC0 1.0","Palette, type, layout, motion and reference counts","1835","e889b1db5e3de989d6e2889d1ee78e404cb6109a870aac17dbbfe3fdd79df3af"
+"inputs/interaction-spec.md","specification","authored for this item","yes","CC0 1.0","Pointer/time/selection/presets/meteor/QA/test contract","10571","e01ab7963af999e739edc88d811a5db183b6912c339019221e3d875cdd94d256"
+"inputs/concept-board.svg","design board","authored SVG for this item","yes","CC0 1.0","1600x900 art-direction and UI map","36233","3750c6af93946122859eb03b5b16c3e66ff3b7191f104a5fed2bdfa30f5d1fb2"
+"inputs/concept-board.png","design board","rasterised from the authored SVG in Chrome","yes","CC0 1.0","1600x900","499762","64f0c19ddac746ee9ca216493d0e69c9273f26ccd6bb8518d27715a0d510b0bb"
+"inputs/reference/reference-default-1600x900.png","reference still","render of the reference at the default 22:00 view; auto-tour paused","yes","CC0 1.0","1600x900","1450275","90481fe84936dec084b74a0cc5a7b32330b350e9c1eb0df5660cc38f5b5c60cd"
+"inputs/reference/reference-cygnus-1600x900.png","reference still","render of the reference with Cygnus selected and dossier open","yes","CC0 1.0","1600x900","1477591","9a1192fe4886c1bb82c042cfe60b129c2938dc513c27a0fa0ebcbb4dd03ce46b"
+"inputs/reference/reference-meteor-1600x900.png","reference still","render of the reference during a meteor shower","yes","CC0 1.0","1600x900","1432531","1d16b51909730487064ee2b1a4f62e84836ed449a2648c9fdda476ccd106fa55"
+"inputs/reference/reference-mobile-390x844.png","reference still","render at 390x844","yes","CC0 1.0","390x844","327159","1ad7b9aba252ec10d65755d4358aff09f8c29b155a21eeabae31e0840359a44a"
+"inputs/reference/reference-webgl-fallback-1280x720.png","reference still","render with WebGL2 stubbed out","yes","CC0 1.0","1280x720","178215","95b5e91b1ecffc88f5a189ff5c171ddf152819056c71c88b8a0c9ee349e8d605"

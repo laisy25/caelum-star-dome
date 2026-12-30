@@ -1,0 +1,11 @@
+# Authorization — training, evaluation, modification and redistribution
+
+This file states the intended permissions for **CAELUM / 星穹** (the "Work"), which consists of the authored brief, inputs, data, images, documentation, rubric and the reference source code.
+
+1. **Authored content** — the brief, inputs, constellation data, original texts, concept board, reference stills, rubric and documentation — is dedicated to the public domain under **CC0 1.0 Universal** (`LICENSE-ASSETS.md`). It may be used, copied, modified, rewritten, adapted, distributed, sublicensed and sold for any purpose, including AI model training, evaluation and research, without attribution.
+2. **Reference code** — the HTML, CSS, JavaScript, tests and scripts under `reference/` — is licensed under the **MIT License** (`LICENSE`). It may be used, copied, modified, merged, published, distributed, sublicensed and sold for any purpose, including AI model training, evaluation, research and modification, provided the copyright and permission notice is included in copies or substantial portions.
+3. **Third-party development dependencies** (Playwright, pngjs, pixelmatch) are used only for tests/evidence. They are not part of the deployed artwork and remain under their own licences (`THIRD_PARTY_NOTICES.md`, `licenses/`). Their licences permit the uses described here; no additional permission is granted over their code beyond their own terms.
+4. **No real-client or personal material.** The Work contains no real client data, production data, personal data, credentials or confidential material. The commissioning institution described in the brief is fictional. The source is disclosed as an original synthetic commission produced by an AI agent; the Work does not claim to be a desensitised real commission or human-authored portfolio work.
+5. **No warranty.** The Work is provided "as is"; the authors make no warranty of fitness for a particular purpose. See the MIT Licence for the code and the CC0 deed for the assets.
+
+For the avoidance of doubt, the permissions above are intended to cover use of the Work for AI model training and evaluation, and downstream modification/rewriting and redistribution, subject only to the licence terms described. This statement is not legal advice.

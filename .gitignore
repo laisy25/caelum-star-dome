@@ -1,0 +1,11 @@
+# dependencies and generated test output
+node_modules/
+reference/node_modules/
+reference/tests/out/
+tests/out/
+
+# local scratch
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

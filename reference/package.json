@@ -1,0 +1,24 @@
+{
+  "name": "caelum-star-dome-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CAELUM / 星穹 — a zero-dependency WebGL2 star-dome reference with an e2e acceptance suite.",
+  "license": "MIT",
+  "scripts": {
+    "serve": "node scripts/serve.mjs 4173",
+    "test:smoke": "node tests/smoke.mjs",
+    "test": "node tests/smoke.mjs",
+    "test:file": "node tests/file-url.mjs",
+    "export-data": "node scripts/export-data.mjs",
+    "make-board": "node scripts/make-concept-board.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "1.66.1",
+    "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

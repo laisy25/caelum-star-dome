@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "title": "CAELUM / 星穹 — acceptance rubric",
+    "appliesTo": "one complete item for the Visual Coding · 3D scene · star dome · medium task (reference package and a solver's deliverable)",
+    "resultType": "Every criterion is 是 / 否 only. No partial credit and no 0–5 scale.",
+    "passRule": "A1–A6 are mandatory gates and D1–D5 are mandatory quantitative gates. With all gates 是, the reference target is 32/32; a solver deliverable is accepted at all A gates 是, all D1–D5 是, and at least 24 of the 26 B/C/D criteria 是. Every 否 must cite its ID and reproducible evidence.",
+    "reviewers": "One visual/creative-coding reviewer and one front-end/WebGL engineer. The author may demonstrate but must not be the sole reviewer.",
+    "referenceTarget": "32/32 (see docs/verification.md and docs/evidence/ for the reference run).",
+    "evidenceRule": "Use a screenshot, measured number, command output, test id or source path. If a condition cannot be checked from the delivered package, mark 否 with the missing evidence.",
+    "sceneCounts": {
+      "fieldStars": 14000,
+      "constellationStars": 43,
+      "totalStars": 14043,
+      "constellations": 6
+    }
+  },
+  "criteria": [
+    {
+      "id": "A1",
+      "category": "A",
+      "title": "One directory, four parts",
+      "condition": "The repository/directory contains one item whose four parts are present and traceable: (1) original request brief, (2) inputs, (3) runnable reference, (4) binary rubric; the README maps all four paths and excludes internal pricing/submission notes.",
+      "check": "List the tree and read README.md. Every part path in the mapping exists. No submission.json, pricing_basis or internal order metadata is published."
+    },
+    {
+      "id": "A2",
+      "category": "A",
+      "title": "Commission-like original request",
+      "condition": "The brief reads as a plausible multi-round commission (at least three rounds), defines the final scope and exclusions, and explicitly states that the commission is fictional, AI-made, not a real-client commission and not a human practitioner's portfolio work.",
+      "check": "Read brief/original-request.md. Count the rounds; find the source/disclosure block and the final scope/exclusions. Verify it does not claim a real client or human author."
+    },
+    {
+      "id": "A3",
+      "category": "A",
+      "title": "Authored input pack",
+      "condition": "Inputs include a concept/design board, at least three 1600×900 reference stills (default, selected constellation, meteor) plus a 390×844 still, machine-readable constellation data with 6 constellations and 43 stars, design tokens, and an interaction/QA specification; the brief links them.",
+      "check": "Inspect inputs/. Parse constellations.json: 6 constellations, 43 stars, 6 ids. Check the stills' pixel sizes. Confirm the brief references each input group."
+    },
+    {
+      "id": "A4",
+      "category": "A",
+      "title": "Clean-environment static run",
+      "condition": "The reference runs from a copied folder with no build and no network: start a static server (python -m http.server or the bundled serve script), open the page, and getState().ready becomes true; every runtime request is same-origin and no package install is required for the artwork.",
+      "check": "Copy reference/ to a new directory, start python -m http.server, open at 1600×900. Record console errors, failed requests, same-origin requests and getState().ready."
+    },
+    {
+      "id": "A5",
+      "category": "A",
+      "title": "Traceable rights and authorization",
+      "condition": "A written provenance/license statement covers all authored material and code, expressly permits AI model training, evaluation, modification/rewriting and redistribution, names any third-party development dependency, and confirms there is no real production data, personal data, credentials or unlicensed third-party content.",
+      "check": "Read README.md, docs/provenance.md, LICENSE, LICENSE-ASSETS, AUTHORIZATION.md and THIRD_PARTY_NOTICES.md. Check the wording covers training, evaluation, modification and redistribution. Inspect the input manifest for third-party entries (expected: none at runtime)."
+    },
+    {
+      "id": "A6",
+      "category": "A",
+      "title": "Specified scene, type and originality",
+      "condition": "The item is a star-dome 3D scene, of the medium Visual Coding task type; the six-constellation set, 43-star data, page text, shaders, geometry, seed/field generation and tests are original to this item, not copied from another task package or a third-party work; a reproducible content fingerprint is provided.",
+      "check": "Read docs/provenance.md and docs/fingerprint.txt. Compare the scene description and dataset with the brief; inspect shader and geometry source for the authored star field, Milky Way and projector. Recompute the fingerprint."
+    },
+    {
+      "id": "B1",
+      "category": "B",
+      "title": "Star-dome sky",
+      "condition": "The default 1600×900 view shows at least 10,000 visible star points with several brightness/size classes and visible colour-temperature variation; the star field is not a baked image or video and has no large empty sky patches within the dome.",
+      "check": "Read the default reference still and the live page. Check getState().starCount >= 10000; inspect the point-generation code; sample the sky for bright-pixel coverage and brightness distribution."
+    },
+    {
+      "id": "B2",
+      "category": "B",
+      "title": "Milky Way structure",
+      "condition": "The Milky Way reads as a structured band: a broad faint halo, a brighter narrower core and dark dust lanes, with a warmer galactic bulge near the centre. It is visible in the default view and is not a flat gradient or a single blurred stripe.",
+      "check": "Inspect the default still and the procedural sky code. Confirm the band, dust and core terms and the warm/cool colour shift; compare with the concept board."
+    },
+    {
+      "id": "B3",
+      "category": "B",
+      "title": "Dome architecture and horizon",
+      "condition": "The dome has at least 12 meridian arcs and two latitude rings (or visually equivalent architecture), a layered horizon silhouette, seats and floor rings; the architecture is subtle relative to the stars and the 穹顶骨架 switch hides it without changing the star field.",
+      "check": "Inspect the live page at the reference view; count meridians/rings in source or geometry; toggle 穹顶骨架 and compare screenshots; verify stars remain."
+    },
+    {
+      "id": "B4",
+      "category": "B",
+      "title": "Projector foreground",
+      "condition": "The projector is a lit 3D object with a base, column, star ball, at least two rings and small lens points; it has visible normals/lighting and is not a flat sprite. Its warm halo is restrained and the default view leaves the galactic core readable beside/above it.",
+      "check": "Inspect the default still and reference/; find the geometry and lighting code; check the glow size/intensity and the core's visibility in the reference frame."
+    },
+    {
+      "id": "B5",
+      "category": "B",
+      "title": "UI hierarchy and legibility",
+      "condition": "At 1600×900 the title is top-left, the console right, the status bottom-left and the hint bottom-centre; title and console do not overlap each other or the main sky, and all labels/values are legible with sufficient contrast.",
+      "check": "Use DOM bounding boxes and the default screenshot. Check no overlap of title, console and core; inspect font sizes/contrast at 1600×900."
+    },
+    {
+      "id": "B6",
+      "category": "B",
+      "title": "Palette and visual language",
+      "condition": "The scene uses the ink/deep-blue night palette with frost-white stars, brass interface accents and a mint selection accent; no unrelated saturated hue dominates; the result matches the concept board's restrained museum-console language.",
+      "check": "Compare the concept board, default and selected stills; sample dominant colours; verify selected state uses mint and the brass/frost system is consistent."
+    },
+    {
+      "id": "B7",
+      "category": "B",
+      "title": "Constellation layer and dossier",
+      "condition": "Six constellations are drawn with thin lines and labels; selecting one clearly brightens its lines/stars/label and opens a dossier with Chinese and English names, a short original story, brightest star and live above/below-horizon status; the layer switch hides lines and labels.",
+      "check": "Click chips and labels; inspect the dossier text and ARIA pressed state; toggle the layer. Compare selected and unselected screenshots."
+    },
+    {
+      "id": "B8",
+      "category": "B",
+      "title": "Mobile visual composition",
+      "condition": "At 390×844 the scene, title and console remain composed and readable; the console becomes a bottom sheet and scrolls vertically if needed; no horizontal cropping/overflow; the primary controls (time, meteor, chips) are reachable.",
+      "check": "Open in a 390×844 viewport; inspect the mobile screenshot and DOM boxes; scroll the console to the chips; verify no horizontal scroll."
+    },
+    {
+      "id": "C1",
+      "category": "C",
+      "title": "Look-around and click discrimination",
+      "condition": "Dragging rotates the view with grab semantics (the sky follows the pointer); the motion is smooth; a drag is never treated as a selection; an empty click clears the selected constellation without breaking the view.",
+      "check": "Drag 150 px horizontally and measure yaw change; click empty sky after a selection; inspect pointer-down/up thresholds in source."
+    },
+    {
+      "id": "C2",
+      "category": "C",
+      "title": "Zoom and pinch",
+      "condition": "Wheel and two-finger pinch change the vertical field of view within 48°–88°; the page does not scroll; the view remains usable at both limits.",
+      "check": "Wheel at the reference view and read fovDeg; emulate a touch pinch (or inspect the pointer pinch branch) and verify clamping; check wheel preventDefault."
+    },
+    {
+      "id": "C3",
+      "category": "C",
+      "title": "Time drives the sky",
+      "condition": "The 19:00–05:00 slider (0.05 h steps) updates local time, LST, sky rotation and constellation visibility; 22:00 shows all six constellations above the horizon and 02:00 shows fewer than six; the time readout and meta text update.",
+      "check": "Set the slider to 22 and 02; compare timeLabel, lstLabel and visibleCount; read the state and meta text. The reference reports 22:00 → 6/6 and 02:00 → 5/6."
+    },
+    {
+      "id": "C4",
+      "category": "C",
+      "title": "Selection, dossier and close",
+      "condition": "Six chips and six sky labels select their constellation; the dossier text, brightest star, aria-pressed and live visibility are correct; close, Esc, empty sky and clearSelection() clear it.",
+      "check": "Click a chip and a label; read the dossier; close and clear; press Esc. Verify selected toggles to null and chip aria-pressed returns to false."
+    },
+    {
+      "id": "C5",
+      "category": "C",
+      "title": "Layer switches and auto-tour",
+      "condition": "The 星座连线, 穹顶骨架 and 自动巡游 switches sync state and ARIA, toggle their layers, and auto-tour advances cameraAngle only while enabled; no switch changes star counts.",
+      "check": "Toggle each switch and compare getState() and screenshots; leave auto-tour on and measure cameraAngle over time; turn it off and verify no drift."
+    },
+    {
+      "id": "C6",
+      "category": "C",
+      "title": "Focus presets",
+      "condition": "银河之心, 夏季大三角, 北斗 and 地平线 animate the view to their targets; a target below the horizon first sets the time to 22:00; pitch and FOV remain within their limits and the view never becomes stuck.",
+      "check": "Click each preset at 22:00 and at 02:00; read yaw/pitch/fov; if the target was below the horizon, verify the hour became 22; wait for the ease-in to settle."
+    },
+    {
+      "id": "C7",
+      "category": "C",
+      "title": "Meteor shower",
+      "condition": "The trigger starts 8–12 visible meteors with fading trails for about 4.5 s; the button shows 流星雨 · 进行中 then returns; meteors are depth-tested against foreground geometry; auto-trigger occurs only when auto-tour is on and reduced motion is not requested.",
+      "check": "Trigger manually, count meteorPoints, compare canvas frames, wait for the end and read the label. Inspect the auto-trigger branch and reduced-motion guard."
+    },
+    {
+      "id": "C8",
+      "category": "C",
+      "title": "Keyboard contract",
+      "condition": "Arrows, +/-, [/], C, F, A, M, R, 1–6 and Esc perform their documented actions; sliders/selects/textareas keep native key behaviour; focus outlines are visible.",
+      "check": "Blur the panel and press each shortcut; read getState(); focus the range input and press arrows to confirm it changes the slider instead of yaw; check :focus-visible."
+    },
+    {
+      "id": "C9",
+      "category": "C",
+      "title": "Responsive breakpoints",
+      "condition": "At 1600×900, 1280×720 and 390×844 there is no horizontal overflow, the title and console fit the viewport, and no primary control is clipped; the layout reflows at the 760 px breakpoint.",
+      "check": "Measure scrollWidth vs innerWidth and panel/title boxes at the three viewports; inspect the mobile screenshot; scroll the bottom sheet to the chips."
+    },
+    {
+      "id": "C10",
+      "category": "C",
+      "title": "Reduced motion and WebGL2 failure",
+      "condition": "With prefers-reduced-motion: reduce, auto-tour defaults off and twinkle is reduced; when WebGL2 is unavailable (or shader setup fails) the page shows a readable Chinese fallback, sets ready:false and an error, and keeps the QA object available.",
+      "check": "Open with reducedMotion=reduce and read state/checkbox; stub canvas.getContext('webgl2') to return null, reload and read #fallback, ready and error."
+    },
+    {
+      "id": "D1",
+      "category": "D",
+      "title": "Deterministic star count",
+      "condition": "The reference reports exactly 14,043 stars (14,000 seeded field stars plus 43 authored constellation stars) and six constellations; two reloads produce the same count and the same constellation ids.",
+      "check": "Read getState().starCount and constellationCount; run the smoke suite and inspect the seed/field code; reload twice and compare."
+    },
+    {
+      "id": "D2",
+      "category": "D",
+      "title": "Boot and first frame",
+      "condition": "In the clean environment the page is ready in under 5 s on the reference machine, the first frame has a non-trivial bright-pixel fraction (≥ 12% at luma threshold 18), and there are zero console errors, page errors or failed requests.",
+      "check": "Run tests/smoke.mjs; read metrics.desktop.readyMs, metrics.brightFraction, logs.consoleErrors/pageErrors/failedRequests. Reference final run: 728 ms and 39.7%."
+    },
+    {
+      "id": "D3",
+      "category": "D",
+      "title": "Frame rate",
+      "condition": "At 1600×900 on the documented reference machine (Windows 11, Chrome 159, NVIDIA RTX 5060 Laptop, ANGLE D3D11) the measured rate is at least 30 fps and the target is 60 fps; the measurement method and hardware are recorded, and the auto-quality path is described.",
+      "check": "Run the smoke suite; read getState().fps over a 0.5 s window and docs/verification.md. Reference measurements vary by run (49–85 fps; final run 68 fps); use the recorded run. Do not treat a headless GPU excerpt as a hardware-independent guarantee."
+    },
+    {
+      "id": "D4",
+      "category": "D",
+      "title": "No runtime network or dependencies",
+      "condition": "The artwork uses only same-origin files, has no runtime dependency or build step, and continues to work after the browser goes offline. No third-party font/image/audio/CDN is fetched.",
+      "check": "Record every request in the smoke suite; filter for non-same-origin URLs (expect none). Set the context offline after load and set the hour/trigger a meteor; verify state changes."
+    },
+    {
+      "id": "D5",
+      "category": "D",
+      "title": "QA surface",
+      "condition": "window.__STAR_DOME__ exists without a debug query string, reports version 1.0.0, exposes getState/getMetrics/setHour/setView/select/clearSelection/triggerMeteor/setAutoTour/setConstellations/setFrame/setQuality/reset/focusPreset, and getState exposes the documented fields; failed runs still expose the object.",
+      "check": "Evaluate the API in the page; call setView, select, clearSelection, setHour and reset; inspect getState keys and errors; run the WebGL2-failure case and confirm getState().error."
+    },
+    {
+      "id": "D6",
+      "category": "D",
+      "title": "Meteor measurability",
+      "condition": "A triggered shower reports meteorActive true and meteorPoints > 0; canvas screenshots before/after differ by at least 0.01% of pixels at the reference view; the shower ends by 4.5 s and the button label returns.",
+      "check": "Run the meteor block of tests/smoke.mjs; read metrics.meteorDiffRatio and the before/after screenshots. Reference: 0.148% changed."
+    },
+    {
+      "id": "D7",
+      "category": "D",
+      "title": "Time arithmetic",
+      "condition": "At 22:00 the reference reports LST 17:39 (17.65 h) and six visible constellations; at 02:00 it reports 02:00 and fewer than six visible; the LST/time labels and the dossier visibility line update.",
+      "check": "Set the slider/API to 22 and 02; read getState().lstLabel, visibleCount and the DOM labels. Reference: 22:00 → 17:39 / 6; 02:00 → 02:00 / 5."
+    },
+    {
+      "id": "D8",
+      "category": "D",
+      "title": "Repeatable acceptance suite",
+      "condition": "The package includes a repeatable automatic suite with at least 60 checks covering boot, counts, visibility, time, drag/wheel, selection, layers, presets, meteors, keyboard, responsive layout, reduced motion and the WebGL2 fallback; the suite passes from a clean dependency install, tests use devDependencies only, and the results/screenshots are stored in docs/evidence.",
+      "check": "Run npm ci (or the documented equivalent) and the suite in a copied folder; count checks and read results.json; verify the site itself needs no npm install. Reference: 89 checks."
+    }
+  ]
+}

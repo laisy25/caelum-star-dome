@@ -1,0 +1,559 @@
+{
+  "meta": {
+    "title": "CAELUM / 星穹",
+    "scene": "星空穹顶",
+    "latitudeDeg": 40,
+    "dateLabel": "7月15日",
+    "defaultHour": 22,
+    "baseLstHours": 17.65,
+    "galacticPoleRaHours": 12.8567,
+    "galacticPoleDecDeg": 27.1283,
+    "galacticCenterRaHours": 17.7556,
+    "galacticCenterDecDeg": -28.9361,
+    "datasetNote": "示意星位：RA/Dec 手工取整至约 0.01h / 0.1°，亮星中文名采用常见称呼，暗星用拉丁/希腊字母编号；用于交互与视觉演示，非科研星表。",
+    "license": "CC0 1.0"
+  },
+  "constellations": [
+    {
+      "id": "cygnus",
+      "zh": "天鹅座",
+      "en": "Cygnus",
+      "labelStar": "deneb",
+      "story": "银河从天鹅的胸腔穿过。天津四、天津一、天津九与辇道增七连成北十字，夏季大三角的一角在这里。",
+      "brightest": "天津四（Deneb，1.25 等）",
+      "stars": [
+        {
+          "id": "deneb",
+          "zh": "天津四",
+          "ra": 20.6905,
+          "dec": 45.2803,
+          "mag": 1.25
+        },
+        {
+          "id": "sadr",
+          "zh": "天津一",
+          "ra": 20.3705,
+          "dec": 40.2567,
+          "mag": 2.2
+        },
+        {
+          "id": "gienah",
+          "zh": "天津九",
+          "ra": 20.7702,
+          "dec": 33.9703,
+          "mag": 2.46
+        },
+        {
+          "id": "deltaCyg",
+          "zh": "天津二",
+          "ra": 19.7496,
+          "dec": 45.1308,
+          "mag": 2.87
+        },
+        {
+          "id": "albireo",
+          "zh": "辇道增七",
+          "ra": 19.512,
+          "dec": 27.9597,
+          "mag": 3.05
+        }
+      ],
+      "lines": [
+        [
+          "deneb",
+          "sadr"
+        ],
+        [
+          "sadr",
+          "gienah"
+        ],
+        [
+          "sadr",
+          "deltaCyg"
+        ],
+        [
+          "sadr",
+          "albireo"
+        ]
+      ]
+    },
+    {
+      "id": "lyra",
+      "zh": "天琴座",
+      "en": "Lyra",
+      "labelStar": "vega",
+      "story": "织女一是夏季大三角最亮的一角，也是北天第二亮星；渐台二、渐台三与织女二组成琴弦般的四边形。",
+      "brightest": "织女一（Vega，0.03 等）",
+      "stars": [
+        {
+          "id": "vega",
+          "zh": "织女一",
+          "ra": 18.6156,
+          "dec": 38.7837,
+          "mag": 0.03
+        },
+        {
+          "id": "sheliak",
+          "zh": "渐台二",
+          "ra": 18.8347,
+          "dec": 33.3627,
+          "mag": 3.52
+        },
+        {
+          "id": "sulafat",
+          "zh": "渐台三",
+          "ra": 18.9824,
+          "dec": 32.6896,
+          "mag": 3.25
+        },
+        {
+          "id": "deltaLyr",
+          "zh": "渐台一",
+          "ra": 18.9108,
+          "dec": 36.8986,
+          "mag": 4.3
+        },
+        {
+          "id": "zetaLyr",
+          "zh": "织女二",
+          "ra": 18.746,
+          "dec": 37.6051,
+          "mag": 4.34
+        }
+      ],
+      "lines": [
+        [
+          "vega",
+          "zetaLyr"
+        ],
+        [
+          "zetaLyr",
+          "deltaLyr"
+        ],
+        [
+          "deltaLyr",
+          "sulafat"
+        ],
+        [
+          "sulafat",
+          "sheliak"
+        ],
+        [
+          "sheliak",
+          "zetaLyr"
+        ]
+      ]
+    },
+    {
+      "id": "aquila",
+      "zh": "天鹰座",
+      "en": "Aquila",
+      "labelStar": "altair",
+      "story": "牛郎星两侧的河鼓三与河鼓一像扁担的两端；它在夏季大三角中与织女一、天津四遥相呼应。",
+      "brightest": "河鼓二（Altair，0.77 等）",
+      "stars": [
+        {
+          "id": "altair",
+          "zh": "河鼓二",
+          "ra": 19.8464,
+          "dec": 8.8683,
+          "mag": 0.77
+        },
+        {
+          "id": "tarazed",
+          "zh": "河鼓三",
+          "ra": 19.771,
+          "dec": 10.6133,
+          "mag": 2.72
+        },
+        {
+          "id": "alshain",
+          "zh": "河鼓一",
+          "ra": 19.9219,
+          "dec": 6.4067,
+          "mag": 3.71
+        },
+        {
+          "id": "zetaAql",
+          "zh": "ζ 天鹰",
+          "ra": 19.0902,
+          "dec": 13.8627,
+          "mag": 3
+        },
+        {
+          "id": "deltaAql",
+          "zh": "δ 天鹰",
+          "ra": 19.4247,
+          "dec": 3.1148,
+          "mag": 3.36
+        }
+      ],
+      "lines": [
+        [
+          "tarazed",
+          "altair"
+        ],
+        [
+          "altair",
+          "alshain"
+        ],
+        [
+          "altair",
+          "zetaAql"
+        ],
+        [
+          "zetaAql",
+          "deltaAql"
+        ],
+        [
+          "deltaAql",
+          "alshain"
+        ]
+      ]
+    },
+    {
+      "id": "sagittarius",
+      "zh": "人马座",
+      "en": "Sagittarius",
+      "labelStar": "kausAustralis",
+      "story": "人马座的星线像一个茶壶，壶嘴指向银河中心；银河在这里最浓、最亮。",
+      "brightest": "箕宿三（Kaus Australis，1.79 等）",
+      "stars": [
+        {
+          "id": "kausAustralis",
+          "zh": "箕宿三",
+          "ra": 18.4029,
+          "dec": -34.3846,
+          "mag": 1.79
+        },
+        {
+          "id": "kausMedia",
+          "zh": "箕宿二",
+          "ra": 18.3499,
+          "dec": -29.8281,
+          "mag": 2.7
+        },
+        {
+          "id": "kausBorealis",
+          "zh": "箕宿一",
+          "ra": 18.2756,
+          "dec": -25.4217,
+          "mag": 2.81
+        },
+        {
+          "id": "nunki",
+          "zh": "斗宿四",
+          "ra": 18.9211,
+          "dec": -26.2967,
+          "mag": 2.05
+        },
+        {
+          "id": "ascella",
+          "zh": "斗宿六",
+          "ra": 19.0435,
+          "dec": -29.8801,
+          "mag": 2.6
+        },
+        {
+          "id": "alnasl",
+          "zh": "箕宿四",
+          "ra": 18.0968,
+          "dec": -30.424,
+          "mag": 2.98
+        },
+        {
+          "id": "phiSgr",
+          "zh": "φ 人马",
+          "ra": 18.761,
+          "dec": -26.99,
+          "mag": 3.17
+        }
+      ],
+      "lines": [
+        [
+          "alnasl",
+          "kausMedia"
+        ],
+        [
+          "kausMedia",
+          "kausAustralis"
+        ],
+        [
+          "kausAustralis",
+          "ascella"
+        ],
+        [
+          "ascella",
+          "nunki"
+        ],
+        [
+          "nunki",
+          "kausBorealis"
+        ],
+        [
+          "kausBorealis",
+          "kausMedia"
+        ],
+        [
+          "ascella",
+          "phiSgr"
+        ],
+        [
+          "phiSgr",
+          "nunki"
+        ]
+      ]
+    },
+    {
+      "id": "scorpius",
+      "zh": "天蝎座",
+      "en": "Scorpius",
+      "labelStar": "antares",
+      "story": "天蝎的心脏是红色的心宿二；弯曲的尾巴从银河边缘垂下，尾端的尾宿八像一枚钩针。",
+      "brightest": "心宿二（Antares，1.06 等）",
+      "stars": [
+        {
+          "id": "graffias",
+          "zh": "β 天蝎",
+          "ra": 16.0906,
+          "dec": -19.805,
+          "mag": 2.56
+        },
+        {
+          "id": "dschubba",
+          "zh": "δ 天蝎",
+          "ra": 16.0056,
+          "dec": -22.6217,
+          "mag": 2.29
+        },
+        {
+          "id": "sigmaSco",
+          "zh": "σ 天蝎",
+          "ra": 16.353,
+          "dec": -25.5928,
+          "mag": 2.88
+        },
+        {
+          "id": "antares",
+          "zh": "心宿二",
+          "ra": 16.4901,
+          "dec": -26.432,
+          "mag": 1.06
+        },
+        {
+          "id": "tauSco",
+          "zh": "τ 天蝎",
+          "ra": 16.5981,
+          "dec": -28.216,
+          "mag": 2.82
+        },
+        {
+          "id": "epsilonSco",
+          "zh": "ε 天蝎",
+          "ra": 16.8361,
+          "dec": -34.2931,
+          "mag": 2.29
+        },
+        {
+          "id": "muSco",
+          "zh": "μ 天蝎",
+          "ra": 16.8627,
+          "dec": -38.0474,
+          "mag": 3
+        },
+        {
+          "id": "zetaSco",
+          "zh": "ζ 天蝎",
+          "ra": 16.9002,
+          "dec": -42.3605,
+          "mag": 3.62
+        },
+        {
+          "id": "etaSco",
+          "zh": "η 天蝎",
+          "ra": 17.2028,
+          "dec": -43.2389,
+          "mag": 3.33
+        },
+        {
+          "id": "thetaSco",
+          "zh": "θ 天蝎",
+          "ra": 17.3731,
+          "dec": -42.9978,
+          "mag": 1.86
+        },
+        {
+          "id": "iotaSco",
+          "zh": "ι 天蝎",
+          "ra": 17.7936,
+          "dec": -40.1269,
+          "mag": 3.03
+        },
+        {
+          "id": "kappaSco",
+          "zh": "κ 天蝎",
+          "ra": 17.7081,
+          "dec": -39.0301,
+          "mag": 2.39
+        },
+        {
+          "id": "shaula",
+          "zh": "尾宿八",
+          "ra": 17.5601,
+          "dec": -37.1038,
+          "mag": 1.62
+        },
+        {
+          "id": "lesath",
+          "zh": "尾宿九",
+          "ra": 17.5124,
+          "dec": -37.2958,
+          "mag": 2.69
+        }
+      ],
+      "lines": [
+        [
+          "graffias",
+          "dschubba"
+        ],
+        [
+          "dschubba",
+          "sigmaSco"
+        ],
+        [
+          "sigmaSco",
+          "antares"
+        ],
+        [
+          "antares",
+          "tauSco"
+        ],
+        [
+          "tauSco",
+          "epsilonSco"
+        ],
+        [
+          "epsilonSco",
+          "muSco"
+        ],
+        [
+          "muSco",
+          "zetaSco"
+        ],
+        [
+          "zetaSco",
+          "etaSco"
+        ],
+        [
+          "etaSco",
+          "thetaSco"
+        ],
+        [
+          "thetaSco",
+          "iotaSco"
+        ],
+        [
+          "iotaSco",
+          "kappaSco"
+        ],
+        [
+          "kappaSco",
+          "shaula"
+        ],
+        [
+          "shaula",
+          "lesath"
+        ]
+      ]
+    },
+    {
+      "id": "ursaMajor",
+      "zh": "大熊座",
+      "en": "Ursa Major",
+      "labelStar": "megrez",
+      "story": "北斗七星的斗柄在夏夜指向南方；天枢与天璇的连线延长五倍，可以找到北极星。",
+      "brightest": "玉衡（Alioth，1.77 等）",
+      "stars": [
+        {
+          "id": "dubhe",
+          "zh": "天枢",
+          "ra": 11.0621,
+          "dec": 61.7508,
+          "mag": 1.79
+        },
+        {
+          "id": "merak",
+          "zh": "天璇",
+          "ra": 11.0307,
+          "dec": 56.3825,
+          "mag": 2.37
+        },
+        {
+          "id": "phecda",
+          "zh": "天玑",
+          "ra": 11.8972,
+          "dec": 53.6948,
+          "mag": 2.44
+        },
+        {
+          "id": "megrez",
+          "zh": "天权",
+          "ra": 12.2571,
+          "dec": 57.0326,
+          "mag": 3.31
+        },
+        {
+          "id": "alioth",
+          "zh": "玉衡",
+          "ra": 12.9005,
+          "dec": 55.9598,
+          "mag": 1.77
+        },
+        {
+          "id": "mizar",
+          "zh": "开阳",
+          "ra": 13.3987,
+          "dec": 54.9254,
+          "mag": 2.23
+        },
+        {
+          "id": "alkaid",
+          "zh": "摇光",
+          "ra": 13.7923,
+          "dec": 49.3133,
+          "mag": 1.86
+        }
+      ],
+      "lines": [
+        [
+          "dubhe",
+          "merak"
+        ],
+        [
+          "merak",
+          "phecda"
+        ],
+        [
+          "phecda",
+          "megrez"
+        ],
+        [
+          "megrez",
+          "dubhe"
+        ],
+        [
+          "megrez",
+          "alioth"
+        ],
+        [
+          "alioth",
+          "mizar"
+        ],
+        [
+          "mizar",
+          "alkaid"
+        ]
+      ]
+    }
+  ]
+}
