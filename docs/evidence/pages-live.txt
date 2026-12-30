@@ -1,0 +1,16 @@
+Live GitHub Pages check (anonymous, no auth), 2026-12-30:
+{
+  "status": 200,
+  "ready": true,
+  "webgl2": true,
+  "starCount": 14043,
+  "visibleCount": 6,
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "errors": [],
+  "origins": [
+    "https://laisy25.github.io"
+  ]
+}
+
+URL: https://laisy25.github.io/caelum-star-dome/reference/
+The page's only request origin is https://laisy25.github.io; the screenshot is pages-live-1600x900.png.

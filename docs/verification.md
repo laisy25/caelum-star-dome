@@ -41,6 +41,7 @@ Full log: [`evidence/verify.txt`](evidence/verify.txt); machine-readable evidenc
 - **Reduced motion:** `prefers-reduced-motion: reduce` is detected; auto-tour defaults off; twinkle is reduced.
 - **file://:** `tests/file-url.mjs` opened `index.html` via `file://` and got ready, WebGL2, 14,043 stars and no console errors. Log: [`evidence/file-url.txt`](evidence/file-url.txt).
 - **Clean copy:** the project was copied to a temporary directory (excluding `node_modules`/test output), `npm ci` installed 3 packages, and the suite passed 89/89. Log: [`evidence/clean-run.txt`](evidence/clean-run.txt).
+- **Live deployment:** an anonymous headless Chrome visit to <https://laisy25.github.io/caelum-star-dome/reference/> returned 200, reached `ready`, WebGL2, 14,043 stars and 6 visible constellations, with no console errors and only the `https://laisy25.github.io` origin requested. Log: [`evidence/pages-live.txt`](evidence/pages-live.txt); screenshot: [`evidence/pages-live-1600x900.png`](evidence/pages-live-1600x900.png).
 
 ## What the suite covers
 
